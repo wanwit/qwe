@@ -10,11 +10,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          channel: 'stable' # ใช้เวอร์ชันล่าสุดที่เสถียรเสมอ
+          channel: 'stable'
       - run: flutter pub get
       - run: flutter build apk --release
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      
+      # ส่วนที่ทำให้ลิงก์ไปโผล่หน้าแรก (Releases)
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
         with:
-          name: app-release
-          path: build/app/outputs/flutter-apk/app-release.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
