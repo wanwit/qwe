@@ -1,0 +1,25 @@
+name: Build Flutter APK
+on:
+  push:
+    branches:
+      - [cite_start]main  # หรือ main ตามชื่อ branch หลักของคุณ [cite: 34, 35, 36, 37]
+
+jobs:
+  build:
+    [cite_start]runs-on: ubuntu-latest [cite: 38, 39, 40]
+    steps:
+      - name: Checkout source
+        [cite_start]uses: actions/checkout@v4 [cite: 42, 43]
+      - name: Set up Flutter
+        [cite_start]uses: subosito/flutter-action@v2 [cite: 44, 45]
+        with:
+          [cite_start]flutter-version: '3.19.0' [cite: 46, 47]
+      - name: Install dependencies
+        [cite_start]run: flutter pub get [cite: 48, 49]
+      - name: Build APK (Release)
+        [cite_start]run: flutter build apk --release [cite: 50, 51]
+      - name: Upload APK
+        [cite_start]uses: actions/upload-artifact@v4 [cite: 52, 53]
+        with:
+          [cite_start]name: app-release [cite: 54, 55]
+          [cite_start]path: build/app/outputs/flutter-apk/app-release.apk [cite: 56]
