@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "315077496086",
+    "project_id": "anuphat-51164",
+    "storage_bucket": "anuphat-51164.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:315077496086:android:994f696ddbb7beaf4d1437",
+        "android_client_info": {
+          "package_name": "anuphat.xyz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCp_qqrmb0ytAlHAuE1VYaypAD43Sp_c_8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:315077496086:android:74255e87b3b541634d1437",
+        "android_client_info": {
+          "package_name": "com.example.anu_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCp_qqrmb0ytAlHAuE1VYaypAD43Sp_c_8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
