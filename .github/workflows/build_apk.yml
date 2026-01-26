@@ -2,23 +2,23 @@ name: Build Flutter APK
 on:
   push:
     branches:
-      - [cite_start]main  # เปลี่ยนจาก master เป็น main [cite: 36, 37]
+      - main  # ตรวจสอบว่าไม่มีช่องว่างหรือตัวอักษรแปลกปลอมนำหน้า
 jobs:
   build:
-    [cite_start]runs-on: ubuntu-latest [cite: 40]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        [cite_start]uses: actions/checkout@v4 [cite: 42, 43]
+        uses: actions/checkout@v4
       - name: Set up Flutter
-        [cite_start]uses: subosito/flutter-action@v2 [cite: 44, 45]
+        uses: subosito/flutter-action@v2
         with:
-          [cite_start]flutter-version: '3.19.0' [cite: 47]
+          flutter-version: '3.19.0'
       - name: Install dependencies
-        [cite_start]run: flutter pub get [cite: 48, 49]
+        run: flutter pub get
       - name: Build APK (Release)
-        [cite_start]run: flutter build apk --release [cite: 50, 51]
+        run: flutter build apk --release
       - name: Upload APK
-        [cite_start]uses: actions/upload-artifact@v4 [cite: 52, 53]
+        uses: actions/upload-artifact@v4
         with:
-          [cite_start]name: app-release [cite: 55]
-          [cite_start]path: build/app/outputs/flutter-apk/app-release.apk [cite: 56]
+          name: app-release
+          path: build/app/outputs/flutter-apk/app-release.apk
